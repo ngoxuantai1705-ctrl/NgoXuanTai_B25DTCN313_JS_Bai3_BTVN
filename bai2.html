@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let tongLuotTra = parseInt(prompt("Hom nay co bao nhieu luot tra sach?"));
+
+while (isNaN(tongLuotTra) || tongLuotTra <= 0) {
+    tongLuotTra = parseInt(prompt("Vui long nhap so nguyen duong:"));
+}
+
+let soLuotTraMuon = 0;
+
+for (let i = 1; i <= tongLuotTra; i++) {
+    let tenNguoiTra = prompt("Nhap ten nguoi tra (luot " + i + "):");
+    let tenSach = prompt("Nhap ten sach (luot " + i + "):");
+
+    let soNgayMuon = parseInt(prompt("Nhap so ngay da muon thuc te (>= 1):"));
+
+    while (isNaN(soNgayMuon) || soNgayMuon < 1) {
+        soNgayMuon = parseInt(prompt("So ngay khong hop le, vui long nhap lai (>= 1):"));
+    }
+
+    if (soNgayMuon <= 14) {
+        console.log("Tra dung han");
+    } else if (soNgayMuon >= 15 && soNgayMuon <= 21) {
+        console.log("Tra muon nhe");
+        console.log("Phat nhac nho");
+        soLuotTraMuon++;
+    } else {
+        console.log("Qua han nghiem trong");
+        console.log("Can ghi bien ban phat");
+        soLuotTraMuon++;
+    }
+}
+
+console.log("Tong so luot tra sach: " + tongLuotTra);
+console.log("So luot tra muon: " + soLuotTraMuon);
+
+    </script>
+</body>
+</html>

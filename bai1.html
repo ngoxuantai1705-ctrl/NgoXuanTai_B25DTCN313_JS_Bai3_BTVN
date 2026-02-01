@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let tongLuotMuon = parseInt(prompt("Hom nay co bao nhieu luot muon sach?"));
+
+while (isNaN(tongLuotMuon) || tongLuotMuon <= 0) {
+    tongLuotMuon = parseInt(prompt("Vui long nhap so nguyen duong:"));
+}
+
+for (let i = 1; i <= tongLuotMuon; i++) {
+    let tenNguoiMuon = prompt("Nhap ten nguoi muon (luot " + i + "):");
+    let tenSach = prompt("Nhap ten sach (luot " + i + "):");
+    let soNgayMuon = parseInt(prompt("Nhap so ngay muon (1 den 30):"));
+
+    while (isNaN(soNgayMuon) || soNgayMuon < 1 || soNgayMuon > 30) {
+        soNgayMuon = parseInt(prompt("So ngay muon khong hop le, vui long nhap lai (1 den 30):"));
+    }
+
+    if (soNgayMuon > 14) {
+        console.log("Canh bao: Thoi gian muon vuot quy dinh (toi da 14 ngay)");
+    } else {
+        console.log("Muon thanh cong");
+    }
+}
+
+console.log("Tong so luot muon trong ngay: " + tongLuotMuon);
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let tongYeuCau = 0;
+let datThanhCong = 0;
+let biTuChoi = 0;
+let choXetDuyet = 0;
+
+while (true) {
+    let tiepTuc = prompt("Co yeu cau dat muon truoc moi khong? (co/khong)");
+
+    if (tiepTuc === null) break;
+
+    tiepTuc = tiepTuc.toLowerCase();
+
+    if (tiepTuc === "khong") {
+        break;
+    }
+
+    if (tiepTuc !== "co") {
+        continue;
+    }
+
+    let tenBanDoc = prompt("Nhap ten ban doc:");
+    let maSach = prompt("Nhap ma sach muon dat truoc:");
+    let tenSach = prompt("Nhap ten sach:");
+    
+    let soNgayCho = parseInt(prompt("Nhap so ngay du kien cho (>= 1):"));
+    while (isNaN(soNgayCho) || soNgayCho < 1) {
+        soNgayCho = parseInt(prompt("So ngay khong hop le, vui long nhap lai (>= 1):"));
+    }
+
+    let uuTien = parseInt(prompt("Nhap muc uu tien (1 - Sinh vien, 2 - Giang vien/Nghien cuu, 3 - Dac cach):"));
+    while (uuTien !== 1 && uuTien !== 2 && uuTien !== 3) {
+        uuTien = parseInt(prompt("Uu tien khong hop le, vui long nhap lai (1, 2 hoac 3):"));
+    }
+
+    tongYeuCau++;
+
+    if (soNgayCho > 45) {
+        console.log("Tu choi: Thoi gian cho qua lau (>45 ngay)");
+        biTuChoi++;
+    } else if (uuTien === 3) {
+        console.log("Dat truoc thanh cong - Uu tien dac cach cao nhat");
+        datThanhCong++;
+    } else if (uuTien === 2 && soNgayCho <= 30) {
+        console.log("Dat truoc thanh cong - Uu tien giang vien/nghien cuu");
+        datThanhCong++;
+    } else if (uuTien === 1 && soNgayCho <= 21) {
+        console.log("Dat truoc thanh cong");
+        datThanhCong++;
+    } else {
+        console.log("Dat truoc tam thoi - Cho xet duyet them");
+        choXetDuyet++;
+    }
+}
+
+console.log("Tong so yeu cau da xu ly: " + tongYeuCau);
+console.log("So yeu cau dat truoc thanh cong: " + datThanhCong);
+console.log("So yeu cau bi tu choi: " + biTuChoi);
+console.log("So yeu cau cho xet duyet: " + choXetDuyet);
+
+    </script>
+</body>
+</html>

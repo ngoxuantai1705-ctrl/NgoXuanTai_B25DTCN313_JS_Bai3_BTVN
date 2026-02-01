@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let tongSach = 0;
+let sachMat = 0;
+let sachHetHang = 0;
+let sachTonNhieu = 0;
+let sachTonBinhThuong = 0;
+
+while (true) {
+    let tiepTuc = prompt("Tiep tuc kiem ke sach tiep theo? (co/khong)");
+
+    if (tiepTuc === null) break;
+
+    tiepTuc = tiepTuc.toLowerCase();
+
+    if (tiepTuc === "khong") {
+        break;
+    }
+
+    if (tiepTuc !== "co") {
+        continue;
+    }
+
+    let maSach = prompt("Nhap ma sach:");
+    while (!maSach || maSach.trim() === "") {
+        maSach = prompt("Ma sach khong duoc de trong, vui long nhap lai:");
+    }
+
+    let tenSach = prompt("Nhap ten sach:");
+
+    let soLuong = parseInt(prompt("Nhap so luong thuc te trong kho (>= 0):"));
+    while (isNaN(soLuong) || soLuong < 0) {
+        soLuong = parseInt(prompt("So luong khong hop le, vui long nhap lai (>= 0):"));
+    }
+
+    let tinhTrang = parseInt(prompt("Nhap tinh trang sach (1 - Binh thuong, 2 - Mat):"));
+    while (tinhTrang !== 1 && tinhTrang !== 2) {
+        tinhTrang = parseInt(prompt("Tinh trang khong hop le, vui long nhap lai (1 hoac 2):"));
+    }
+
+    tongSach++;
+
+    if (tinhTrang === 2) {
+        console.log("Sach mat");
+        sachMat++;
+    } else if (tinhTrang === 1 && soLuong === 0) {
+        console.log("Sach het (van con trong he thong)");
+        sachHetHang++;
+    } else if (tinhTrang === 1 && soLuong >= 10) {
+        console.log("Sach ton kho nhieu");
+        sachTonNhieu++;
+    } else {
+        console.log("Sach ton kho binh thuong");
+        sachTonBinhThuong++;
+    }
+}
+
+console.log("Tong so sach da kiem ke: " + tongSach + " cuon");
+console.log("So sach mat: " + sachMat + " cuon");
+console.log("So sach het hang: " + sachHetHang + " cuon");
+
+    </script>
+</body>
+</html>

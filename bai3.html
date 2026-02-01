@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let soLanThanhCong = 0;
+let soLanKhongThanhCong = 0;
+
+while (true) {
+    let traLoi = prompt("Co yeu cau gia han moi khong? (co/khong)");
+
+    if (traLoi === null) break;
+
+    traLoi = traLoi.toLowerCase();
+
+    if (traLoi === "khong") {
+        break;
+    }
+
+    if (traLoi !== "co") {
+        continue;
+    }
+
+    let tenBanDoc = prompt("Nhap ten ban doc:");
+    let tenSach = prompt("Nhap ten sach:");
+
+    let soNgayDaMuon = parseInt(prompt("Nhap so ngay da muon hien tai (>= 1):"));
+    while (isNaN(soNgayDaMuon) || soNgayDaMuon < 1) {
+        soNgayDaMuon = parseInt(prompt("So ngay khong hop le, vui long nhap lai (>= 1):"));
+    }
+
+    let soNgayGiaHan = parseInt(prompt("Nhap so ngay muon gia han them (>= 1):"));
+    while (isNaN(soNgayGiaHan) || soNgayGiaHan < 1) {
+        soNgayGiaHan = parseInt(prompt("So ngay gia han khong hop le, vui long nhap lai (>= 1):"));
+    }
+
+    let tongSoNgay = soNgayDaMuon + soNgayGiaHan;
+
+    if (tongSoNgay > 60) {
+        console.log("Khong duoc gia han: Tong thoi gian vuot qua 60 ngay toi da");
+        soLanKhongThanhCong++;
+    } else if (soNgayDaMuon > 45) {
+        console.log("Khong duoc gia han: Da muon qua lau (>45 ngay)");
+        soLanKhongThanhCong++;
+    } else if (tongSoNgay <= 30) {
+        console.log("Gia han thanh cong");
+        soLanThanhCong++;
+    } else {
+        console.log("Khong duoc gia han");
+        soLanKhongThanhCong++;
+    }
+}
+
+console.log("So lan gia han thanh cong: " + soLanThanhCong);
+console.log("So lan gia han khong thanh cong: " + soLanKhongThanhCong);
+
+    </script>
+</body>
+</html>

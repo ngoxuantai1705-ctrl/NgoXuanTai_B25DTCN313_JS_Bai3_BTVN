@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let matKhauDung = "admin123";
+let soLanThu = 0;
+let daDangNhap = false;
+
+while (soLanThu < 3) {
+    let matKhau = prompt("Nhap mat khau:");
+
+    if (matKhau === matKhauDung) {
+        console.log("Dang nhap thanh cong");
+        daDangNhap = true;
+        break;
+    } else {
+        soLanThu++;
+        console.log("Mat khau sai");
+    }
+}
+
+if (!daDangNhap) {
+    console.log("He thong bi khoa");
+} else {
+    while (true) {
+        let luaChon = prompt(
+            "Chon chuc nang:\n" +
+            "1 - Nhap lo sach moi\n" +
+            "2 - Ve so do ke sach\n" +
+            "3 - Thoat"
+        );
+
+        if (luaChon === "1") {
+            let soSach = parseInt(prompt("Ban muon nhap bao nhieu cuon sach?"));
+            let tongTien = 0;
+
+            for (let i = 1; i <= soSach; i++) {
+                let giaTien = parseFloat(prompt("Nhap gia tien cuon sach thu " + i + ":"));
+
+                if (isNaN(giaTien) || giaTien <= 0) {
+                    console.log("Gia tien khong hop le, bo qua cuon nay");
+                    continue;
+                }
+
+                tongTien += giaTien;
+            }
+
+            console.log("Tong gia tri nhap kho dot nay la: " + tongTien);
+        } 
+        else if (luaChon === "2") {
+            for (let khu = 1; khu <= 3; khu++) {
+                for (let ke = 1; ke <= 5; ke++) {
+                    if (khu === 2 && ke === 3) {
+                        console.log("Khu vuc 2 - Ke 3 (Dang sua chua)");
+                        continue;
+                    }
+                    console.log("Khu vuc " + khu + " - Ke " + ke);
+                }
+            }
+        } 
+        else if (luaChon === "3") {
+            console.log("Hen gap lai!");
+            break;
+        } 
+        else {
+            console.log("Lua chon khong hop le");
+        }
+    }
+}
+
+    </script>
+</body>
+</html>
